@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יעל — עוגות מעוצבות וקינוחים בעבודת יד | בית שמש</title>
+<meta name="description" content="יעל — עוגות בית, עוגות ראווה מעוצבות וקינוחים בעבודת יד. הזמנות בטלפון 050-417-1920. איסוף בבית שמש ומשלוחים בתוספת תשלום.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7F0;
+    --blush:#F6E7E1;
+    --pink:#C98B7A;
+    --deep:#4A3A34;
+    --soft:#8C7A72;
+    --line:#EADFD6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Heebo',Arial,sans-serif;background:var(--cream);color:var(--deep);line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-weight:900;font-size:22px;letter-spacing:.5px}
+  .brand span{color:var(--pink)}
+  .nav-links{display:flex;gap:24px;font-size:15px;color:var(--soft)}
+  .nav-links a:hover{color:var(--deep)}
+  .cta{background:var(--deep);color:#fff;padding:10px 20px;border-radius:999px;font-size:15px;font-weight:500}
+  .cta:hover{background:var(--pink)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  .hero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden}
+  .hero-img{position:absolute;inset:0;background-image:url('https://www.codebuff.com/api/v1/generate-image/33ca0f7f-802b-4e0b-a3a6-a0a2419f5961.jpg');background-size:cover;background-position:center;transform:scale(1.02)}
+  .hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,247,240,.94) 0%,rgba(251,247,240,.82) 45%,rgba(251,247,240,.15) 100%)}
+  .hero-inner{position:relative;padding:70px 0;max-width:560px}
+  .kicker{font-size:14px;letter-spacing:3px;color:var(--pink);font-weight:500;margin-bottom:14px}
+  h1{font-size:clamp(34px,5vw,54px);line-height:1.2;margin:0 0 18px;font-weight:900}
+  h1 em{font-style:normal;color:var(--pink)}
+  .lead{font-size:18px;color:var(--soft);margin:0 0 30px;max-width:460px}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:500;font-size:16px;transition:.2s}
+  .btn-primary{background:var(--deep);color:#fff}
+  .btn-primary:hover{background:var(--pink)}
+  .btn-ghost{border:1px solid var(--deep);color:var(--deep)}
+  .btn-ghost:hover{background:var(--deep);color:#fff}
+
+  section{padding:80px 0}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 48px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 12px;font-weight:900}
+  .sec-head p{margin:0;color:var(--soft);font-size:17px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(74,58,52,.07);transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(74,58,52,.12)}
+  .card img{width:100%;height:250px;object-fit:cover;display:block}
+  .card-body{padding:22px 24px 26px}
+  .card h3{margin:0 0 8px;font-size:20px;font-weight:700}
+  .card p{margin:0;color:var(--soft);font-size:15.5px}
+
+  .about{background:var(--blush)}
+  .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  @media(max-width:880px){.about-inner{grid-template-columns:1fr;gap:32px}}
+  .about h2{font-size:clamp(26px,3.2vw,34px);margin:0 0 18px;font-weight:900}
+  .about p{font-size:17px;color:#5C4A43;margin:0 0 14px}
+  .about-img{border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(74,58,52,.16)}
+  .about-img img{width:100%;display:block}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+  @media(max-width:760px){.facts{grid-template-columns:1fr}}
+  .fact{background:#fff;border-radius:16px;padding:22px;text-align:center}
+  .fact b{display:block;font-size:22px;margin-bottom:4px}
+  .fact span{font-size:14.5px;color:var(--soft)}
+
+  .order{background:var(--deep);color:#F7EFE9;border-radius:26px;padding:56px 40px;text-align:center;margin:0 auto;max-width:900px}
+  .order h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 14px;font-weight:900;color:#fff}
+  .order p{color:#D8C8C0;margin:0 0 28px;font-size:17px}
+  .order .btn-primary{background:var(--pink);color:#fff}
+  .order .btn-primary:hover{background:#fff;color:var(--deep)}
+  .order .btn-ghost{border-color:#D8C8C0;color:#F7EFE9}
+  .order .btn-ghost:hover{background:#F7EFE9;color:var(--deep)}
+
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+  @media(max-width:880px){.info{grid-template-columns:1fr}}
+  .info h4{margin:0 0 8px;font-size:18px}
+  .info p{margin:0;color:var(--soft);font-size:15.5px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--soft);font-size:14.5px}
+  footer a{color:var(--pink)}
+  .float-wa{position:fixed;left:20px;bottom:20px;z-index:60;background:#25D366;color:#fff;border-radius:999px;padding:14px 20px;font-weight:500;box-shadow:0 8px 24px rgba(37,211,102,.4);font-size:15px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">יעל <span>•</span> עוגות וקינוחים</div>
+    <nav class="nav-links">
+      <a href="#cakes">מה בתפריט</a>
+      <a href="#about">קצת עליי</a>
+      <a href="#order">הזמנות</a>
+    </nav>
+    <a class="cta" href="tel:0504171920">050-417-1920</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-img"></div>
+  <div class="wrap hero-inner">
+    <div class="kicker">בית שמש · עבודת יד</div>
+    <h1>עוגות בית,<br><em>עוגות ראווה</em><br>וקינוחים</h1>
+    <p class="lead">כל עוגה נאפית אצלי במטבח, בהזמנה אישית, בכשרות מהודרת. לעוגת יום הולדת צנועה או לשולחן קינוחים שלם לאירוע.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://wa.me/972504171920?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A2%D7%9C%2C%20%D7%94%D7%99%D7%99%D7%AA%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F">הזמנה בוואטסאפ</a>
+      <a class="btn btn-ghost" href="#cakes">לראות מה בתפריט</a>
+    </div>
+  </div>
+</div>
+
+<section id="cakes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>מה אפשר להזמין</h2>
+      <p>התפריט משתנה לפי עונה ולפי מה שמתחשק. אלה שלושת הדברים שהכי מבקשים.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <img src="https://www.codebuff.com/api/v1/generate-image/7d60cbf8-3758-40f5-8466-4c75e45f3fbc.jpg" alt="עוגת ראווה מעוצבת">
+        <div class="card-body">
+          <h3>עוגות ראווה מעוצבות</h3>
+          <p>עוגה שמרכזת את השולחן. עיצוב לפי נושא, צבעים ובקשה — לימי הולדת, בריתות, אירוסין ושמחות.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://www.codebuff.com/api/v1/generate-image/f00d99fd-af0c-4e1d-9ecb-f3f09222c0eb.jpg" alt="עוגת בית">
+        <div class="card-body">
+          <h3>עוגות בית</h3>
+          <p>הטעם של פעם — שוקולד, שוקולד לבן, גבינה, תפוז. עוגה כנה לשבת, לאירוח או סתם כך באמצע השבוע.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://www.codebuff.com/api/v1/generate-image/85ecb078-e841-4aa2-b877-495039697725.jpg" alt="קינוחים אישיים">
+        <div class="card-body">
+          <h3>קינוחים אישיים</h3>
+          <p>מגש קינוחים לאירוע: מיני עוגות, טארטלטים, כוסות קרם ומקרונים. נוח להגשה, יפה על השולחן.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-inner">
+    <div>
+      <h2>קצת עליי</h2>
+      <p>שמי יעל. אני אופה מהבית, בהזמנה אישית, ולא בכמויות. כל עוגה שיוצאת מכאן עוברת דרך הידיים שלי — מהבצק עד הקישוט האחרון.</p>
+      <p>אני אוהבת עוגות שנראות יפה אבל גם טועמות כמו עוגה אמיתית, ולא כמו קישוט. ואני אוהבת לשמוע מה האירוע, למי הוא, ומה הייתם רוצים שיהיה על השולחן.</p>
+      <p>המטבח שלי כשר, וכל החומרים בכשרות מהודרת.</p>
+      <div class="facts">
+        <div class="fact"><b>3 ימים</b><span>הזמנה מראש</span></div>
+        <div class="fact"><b>בית שמש</b><span>איסוף מהבית</span></div>
+        <div class="fact"><b>משלוחים</b><span>בתוספת תשלום</span></div>
+      </div>
+    </div>
+    <div class="about-img">
+      <img src="https://www.codebuff.com/api/v1/generate-image/33ca0f7f-802b-4e0b-a3a6-a0a2419f5961.jpg" alt="שולחן עוגות לקראת אירוע">
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="order">
+      <h2>רוצים להזמין?</h2>
+      <p>הכי פשוט — שיחה או הודעה. תספרו לי מה האירוע, לכמה אנשים, ומתי. אני אחזור אליכם עם מה שאפשר.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="tel:0504171920">להתקשר: 050-417-1920</a>
+        <a class="btn btn-ghost" href="https://wa.me/972504171920">וואטסאפ</a>
+      </div>
+    </div>
+
+    <div class="info">
+      <div>
+        <h4>איסוף</h4>
+        <p>נחל רפאים 23, כניסה 2, בית שמש — בתיאום מראש.</p>
+      </div>
+      <div>
+        <h4>משלוחים</h4>
+        <p>אפשרי בתוספת תשלום, לפי אזור ותאריך. תשאלו אותי בהודעה.</p>
+      </div>
+      <div>
+        <h4>כשרות</h4>
+        <p>המטבח כשר, כל המצרכים בכשרות מהודרת.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    יעל — עוגות מעוצבות וקינוחים בעבודת יד · בית שמש · <a href="tel:0504171920">050-417-1920</a>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/972504171920">וואטסאפ</a>
+
+</body>
+</html>
