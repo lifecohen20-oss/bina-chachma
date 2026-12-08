@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שואל את ג'ימיני</title>
+<style>
+  body{margin:0;padding:24px;background:linear-gradient(135deg,#F0F7F6,#FBF7F0);font-family:Arial,Helvetica,sans-serif;color:#22302E}
+  .card{max-width:640px;margin:0 auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  h1{font-size:20px;margin:0 0 4px;color:#123B36}
+  p.sub{margin:0 0 18px;color:#5A7A74;font-size:13px}
+  label{display:block;font-size:14px;margin:14px 0 6px;color:#123B36}
+  input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #D7E3DF;border-radius:10px;font-family:inherit;font-size:15px;background:#FBFDFC}
+  textarea{min-height:110px;resize:vertical}
+  button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:#0F4C4A;color:#fff;font-size:16px;cursor:pointer}
+  button:disabled{opacity:.55;cursor:default}
+  #out{margin-top:18px;padding:14px;border-radius:12px;background:#F6FAF9;border:1px solid #E3EBE8;white-space:pre-wrap;line-height:1.7;font-size:15px;min-height:20px}
+  .err{color:#B3261E}
+  .row{display:flex;gap:8px;align-items:center}
+  .row input{flex:1}
+  .small{font-size:12px;color:#8AA39D;margin-top:10px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>שואל את ג'ימיני</h1>
+  <p class="sub">הכנס מפתח API של גוגל ג'ימיני, כתוב שאלה — וקבל תשובה.</p>
+
+  <label for="key">מפתח API</label>
+  <div class="row">
+    <input id="key" type="password" placeholder="AIza..." autocomplete="off">
+    <button type="button" style="width:auto;padding:10px 14px;margin:0;font-size:14px" onclick="toggleKey()">הצג</button>
+  </div>
+  <div class="small">המפתח נשמר רק בדפדפן שלך.</div>
+
+  <label for="q">השאלה שלך</label>
+  <textarea id="q" placeholder="מה שתשאל..."></textarea>
+
+  <button id="send" onclick="ask()">שלח לג'ימיני</button>
+  <div id="out"></div>
+</div>
+
+<script>
+var API = 'https://generativelanguage.googleapis.com/v1beta/models/';
+var MODEL = 'gemini-2.0-flash';
+
+var keyEl = document.getElementById('key');
+var qEl = document.getElementById('q');
+var outEl = document.getElementById('out');
+var btn = document.getElementById('send');
+
+keyEl.value = localStorage.getItem('gemini_key') || '';
+keyEl.addEventListener('change', function () { localStorage.setItem('gemini_key', keyEl.value.trim()); });
+
+function toggleKey() { keyEl.type = (keyEl.type === 'password') ? 'text' : 'password'; }
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+async function ask() {
+  var key = keyEl.value.trim();
+  var question = qEl.value.trim();
+  localStorage.setItem('gemini_key', key);
+
+  if (!key) { outEl.innerHTML = '<span class="err">חסר מפתח API.</span>'; return; }
+  if (!question) { outEl.innerHTML = '<span class="err">כתוב שאלה קודם.</span>'; return; }
+
+  btn.disabled = true;
+  outEl.textContent = 'חושב...';
+
+  try {
+    var res = await fetch(API + MODEL + ':generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: question }] }] })
+    });
+
+    var data = await res.json();
+
+    if (!res.ok) {
+      var msg = (data && data.error && data.error.message) || ('שגיאה ' + res.status);
+      outEl.innerHTML = '<span class="err">' + escapeHtml(msg) + '</span>';
+      return;
+    }
+
+    var parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+    var text = parts.map(function (p) { return p.text || ''; }).join('').trim();
+
+    outEl.textContent = text || 'לא התקבלה תשובה.';
+  } catch (e) {
+    outEl.innerHTML = '<span class="err">שגיאת רשת: ' + escapeHtml(e) + '</span>';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+qEl.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { ask(); }
+});
+</script>
+</body>
+</html>
