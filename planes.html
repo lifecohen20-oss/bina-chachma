@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מטוסים — מצגת</title>
+<style>
+  html,body{margin:0;height:100%;background:#05080D;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+  .stage{position:relative;width:100%;height:100%}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background-size:cover;background-position:center}
+  .slide.on{opacity:1}
+  .cap{position:absolute;right:32px;bottom:28px;color:#fff;font-size:22px;background:rgba(0,0,0,.42);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .8s}
+  .cap.on{opacity:1}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15)}
+  .bar i{display:block;height:100%;width:0;background:#4FC3F7;transition:width .2s linear}
+  .hint{position:absolute;left:16px;top:14px;color:rgba(255,255,255,.45);font-size:13px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="hint">רווח = עצור/המשך</div>
+  <div class="bar"><i id="prog"></i></div>
+</div>
+<script>
+var shots = [
+  { src: 'https://www.codebuff.com/api/v1/generate-image/dc9cf075-a94e-42ea-9b23-f50ad49325fa.jpg', cap: 'המראה בשקיעה' },
+  { src: 'https://www.codebuff.com/api/v1/generate-image/877bf5e5-af59-4b07-99e3-c2047a6545fd.jpg', cap: 'מעל הים של העננים' },
+  { src: 'https://www.codebuff.com/api/v1/generate-image/44024998-7fb6-42b2-9a85-62892ba14eae.jpg', cap: 'רגע לפני המראה' },
+  { src: 'https://www.codebuff.com/api/v1/generate-image/868b24ad-4deb-439f-a3fd-f7c09eea559f.jpg', cap: 'מנוע ומטוס — מקרוב' }
+];
+
+var stage = document.getElementById('stage');
+var prog = document.getElementById('prog');
+var DUR = 4000;
+var i = 0;
+var t0 = 0;
+var paused = false;
+var raf;
+
+var cap = document.createElement('div');
+cap.className = 'cap';
+stage.appendChild(cap);
+
+var slides = shots.map(function (s) {
+  var d = document.createElement('div');
+  d.className = 'slide';
+  d.style.backgroundImage = 'url(' + s.src + ')';
+  stage.insertBefore(d, stage.firstChild);
+  return d;
+});
+
+function show(n) {
+  i = n % slides.length;
+  slides.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+  cap.textContent = shots[i].cap;
+  cap.classList.add('on');
+  t0 = performance.now();
+}
+
+function loop(now) {
+  raf = requestAnimationFrame(loop);
+  if (paused) return;
+  var p = (now - t0) / DUR;
+  prog.style.width = Math.min(100, p * 100) + '%';
+  if (p >= 1) show(i + 1);
+}
+
+show(0);
+raf = requestAnimationFrame(loop);
+
+document.addEventListener('keydown', function (e) {
+  if (e.code === 'Space') { paused = !paused; t0 = performance.now() - ((parseFloat(prog.style.width) || 0) / 100) * DUR; }
+  if (e.code === 'ArrowLeft') show(i + 1);
+  if (e.code === 'ArrowRight') show(i - 1);
+});
+
+stage.addEventListener('click', function () { show(i + 1); });
+</script>
+</body>
+</html>
