@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>בינה חכמה — צ'אט</title>
+<meta name="description" content="בינה חכמה — עוזרת אישית בצ'אט: שואלת, כותבת, מסכמת, מתכננת ועונה. פשוטה, מהירה ובעברית." />
+<style>
+  :root{
+    --ink:#123B36;
+    --muted:#4B635E;
+    --accent:#0F766E;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(135deg,#F0F7F6 0%,#FBF7F0 100%);
+    line-height:1.75;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 32px;text-align:center}
+  .badge{
+    display:inline-block;background:#E6F4F1;color:var(--accent);
+    border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;
+  }
+  h1{font-size:clamp(30px,5vw,48px);margin:18px 0 12px;letter-spacing:-1px}
+  .lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:640px;margin:0 auto}
+  .cta{margin:28px 0 8px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;
+    font-weight:700;font-size:16px;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.25)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid #CFE4E0}
+  .btn:hover{transform:translateY(-1px)}
+  section{padding:26px 0}
+  h2{font-size:clamp(22px,3vw,30px);margin:0 0 18px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{
+    background:var(--card);border-radius:16px;padding:22px;
+    box-shadow:0 2px 12px rgba(0,0,0,.05);border:1px solid #EDF3F1;
+  }
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .steps li{
+    background:#fff;border-radius:14px;padding:16px 18px 16px 56px;position:relative;
+    box-shadow:0 2px 10px rgba(0,0,0,.04);border:1px solid #EDF3F1;
+  }
+  .steps li::before{
+    counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;
+    width:26px;height:26px;border-radius:50%;background:#E6F4F1;color:var(--accent);
+    font-weight:700;display:grid;place-items:center;font-size:14px;
+  }
+  .quote{
+    background:#fff;border-right:4px solid var(--accent);border-radius:12px;
+    padding:18px 22px;color:var(--muted);font-size:17px;margin:0;
+  }
+  footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:14px}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <span class="badge">עוזרת אישית בצ'אט</span>
+    <h1>בינה חכמה</h1>
+    <p class="lead">
+      פשוט כותבים לה מה צריך — והיא עונה, כותבת, מסכמת, מתכננת, מתרגמת ועוזרת לחשוב.
+      בעברית, בלי טפסים ובלי הגדרות.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#start">איך מתחילים</a>
+      <a class="btn ghost" href="#what">מה היא יודעת לעשות</a>
+    </div>
+  </header>
+
+  <section id="what">
+    <h2>מה היא יודעת לעשות</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>לשאול כל דבר</h3>
+        <p>הסברים, מושגים, השוואות, חישובים — תשובה ברורה, בעברית, בלי להתבלבל.</p>
+      </div>
+      <div class="card">
+        <h3>לכתוב ולנסח</h3>
+        <p>מיילים, מכתבים, מודעות, פוסטים, ברכות — בטון שמתאים לך ולמי שקורא.</p>
+      </div>
+      <div class="card">
+        <h3>לסכם ולהבין</h3>
+        <p>מסמך ארוך, שיחה, או דף מקורות — תמצית עם הנקודות שבאמת חשובות.</p>
+      </div>
+      <div class="card">
+        <h3>לתכנן ולארגן</h3>
+        <p>טיול, אירוע, שבוע עבודה, תפריט, תקציב — צעד אחר צעד, מסודר וברור.</p>
+      </div>
+      <div class="card">
+        <h3>ללמוד עם הסבר</h3>
+        <p>נושא לימודי, קוד, נוסחה — מהבסיס, עם דוגמאות, בקצב שלך.</p>
+      </div>
+      <div class="card">
+        <h3>ללוות לאורך זמן</h3>
+        <p>היא זוכרת מה סיפרת לה, ממשיכה משיחה קודמת, ומזכירה כשצריך.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>למי זה מתאים</h2>
+    <p class="quote">
+      למי שרוצה עזרה אמיתית ולא עוד אפליקציה מסובכת: הורים, סטודנטים, עצמאיים,
+      אנשי מקצוע — כל מי שצריך יד נוספת, זמינה, בשפה שלו.
+    </p>
+  </section>
+
+  <section id="start">
+    <h2>איך מתחילים</h2>
+    <ol class="steps">
+      <li>כותבים לבינה חכמה הודעה אחת פשוטה — מה צריך, ובאיזו שפה.</li>
+      <li>מקבלים תשובה מלאה. אם משהו חסר — מבקשים תיקון, בדיוק כמו מבן אדם.</li>
+      <li>ממשיכים באותה שיחה. הכול נשמר, אין צורך לחזור על עצמך.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>שאלות נפוצות</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>זה בחינם?</h3>
+        <p>כן. השיחה עם בינה חכמה חופשית ולא מוגבלת.</p>
+      </div>
+      <div class="card">
+        <h3>באילו שפות?</h3>
+        <p>בעיקר עברית, וגם אנגלית ועוד שפות — באותה איכות.</p>
+      </div>
+      <div class="card">
+        <h3>מה עם הפרטיות?</h3>
+        <p>השיחה נשמרת אצלך, כדי שתוכל לחזור אליה. אין צורך להעביר סיסמאות.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>בינה חכמה — צ'אט פשוט, תשובות אמיתיות.</p>
+    <p>רוצים לדבר? כתבו לנו: <a href="mailto:mytovmail@gmail.com">mytovmail@gmail.com</a></p>
+  </footer>
+</div>
+
+</body>
+</html>
